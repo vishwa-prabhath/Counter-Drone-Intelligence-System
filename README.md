@@ -85,7 +85,7 @@ Architecture: BiLSTM (128 hidden) → Attention → Dense(64) → Softmax(4)
 ## Quick Start
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/counter-drone-detection
+git clone https://github.com/vishwa-prabhath/Counter-Drone-Intelligence-System
 cd counter-drone-detection
 
 python -m venv venv && source venv/bin/activate
@@ -197,16 +197,6 @@ drone_detection/
 | Tracking | Kalman Filter (constant acceleration model) |
 | Dashboard | Plotly Dash + Bootstrap |
 | Simulation | NumPy trajectory generator |
-
----
-
-## CV Description
-
-> *Built a counter-drone threat detection system combining YOLOv8 object detection,
-> constant-acceleration Kalman filter tracking (6D state vector), and a
-> Bidirectional LSTM with attention achieving 98.6% classification accuracy
-> across hostile / friendly / bird / unknown. Real-time Plotly Dash dashboard
-> with trajectory forecasting and zone breach alerting.*
 
 ---
 
