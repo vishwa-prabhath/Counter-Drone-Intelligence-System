@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate synthetic data
+        run: python data/simulate_tracks.py
+
+      - name: Train LSTM model
+        run: python models/train_lstm.py
+
+      - name: Smoke test dashboard
+        run: python -c "
+import sys; sys.path.insert(0, '.')
+from tracker.kalman_tracker import KalmanTracker, MultiObjectTracker
+from tracker.threat_engine import ThreatEngine
+t = KalmanTracker(0, 100, 200)
+t.update(102, 203)
+f = t.forecast(5)
+assert len(f) == 5
+print('All components OK')
+"

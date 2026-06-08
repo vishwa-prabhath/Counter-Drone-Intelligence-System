@@ -1,0 +1,1 @@
+{"seq_len": 30, "features": ["x", "y", "altitude", "speed", "heading", "dist_to_zone", "approach_rate"], "classes": ["bird", "friendly", "hostile", "unknown"], "best_val_acc": 0.9855555555555555}
